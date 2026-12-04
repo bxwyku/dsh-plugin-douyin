@@ -1,4 +1,4 @@
 {
   "plugin.name": "Douyin Tools",
-  "plugin.description": "Douyin OpenAPI tools: profile, favorites, search, transcripts and comments."
+  "plugin.description": "Lets your AI read your own Douyin: favorites, watch history, search, transcripts and comments. Scan to log in; reads only the account you authorize."
 }
