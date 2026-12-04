@@ -1,8 +1,8 @@
 # 抖音工具包 · Douyin Tools for DSH
 
-> 让你的 AI 助手直接看得见你自己的抖音：收藏了什么、看过什么、这条视频讲了啥、评论区在聊什么。
+> 让 AI 帮你刷抖音：基于 CLI 让抖音成为 AI 随意调动的工具。
 >
-> Let your AI assistant read your own Douyin account: what you saved, what you watched, what a video actually says, and what people are arguing about in the comments.
+> Let AI do the scrolling for you: the official Douyin CLI, turned into tools your AI can call at will.
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### 这是个啥
 
-一句话：**把抖音接进你的 AI 助手。**
+一句话：**让 AI 帮你刷抖音——把抖音变成 AI 随手能调的工具。**
 
 你平时刷抖音，看到有用的视频只能收藏起来，然后忘掉。这个插件让 AI 能直接读你账号里的东西——你收藏的视频、你的观看历史、某条视频的完整口播字幕、底下的评论。你不用再截图、不用再复制链接，直接问它"我上周收藏的那条讲 Codex 的视频说了什么"，它自己去查。
 
@@ -86,7 +86,7 @@ args:
 
 ### What this is
 
-**Douyin, wired into your AI assistant.**
+**AI does the scrolling — Douyin becomes a tool it can call.**
 
 If you scroll Douyin, you save things and then forget them. This plugin lets the AI read your own account directly — your saved videos, your watch history, the full spoken transcript of a video, and the comments under it. No screenshots, no copy-pasting links. Just ask "what did that Codex video I saved last week actually say?" and it goes and looks.
 
