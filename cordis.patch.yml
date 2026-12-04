@@ -1,0 +1,18 @@
+# douyin-open-cli MCP bridge.
+#
+# serverName 必须是全局唯一：同一 profile 里再插一条同名的 dsh-mcp-client 会直接报错。
+# command / args 指向本包内的 server.py；若宿主的工作目录不是本包目录，
+# 把 args 改成绝对路径，或用环境变量 DOUYIN_MCP_SERVER 覆盖。
+- insert:
+    - id: douyin-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: douyin
+        transport: stdio
+        command: python
+        args:
+          - '-u'
+          - './server.py'
+        failOnStartupError: false
+        startupTimeoutMs: 20000
+        toolCallTimeoutMs: 150000
