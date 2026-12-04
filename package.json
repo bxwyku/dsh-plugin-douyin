@@ -1,0 +1,37 @@
+{
+  "name": "dsh-plugin-douyin",
+  "version": "1.0.0",
+  "description": "Douyin OpenAPI tools for DeepSeek Harness: profile, favorites, video search, transcripts, comments and history through the official douyin-open-cli.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "mcp",
+    "douyin",
+    "tiktok",
+    "openapi",
+    "agent-tools"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "cordis.patch.yml",
+    "server.py",
+    "docs",
+    "locale",
+    "assets",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.0 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/dsh-plugin-douyin"
+  },
+  "homepage": "https://github.com/OWNER/dsh-plugin-douyin#readme"
+}
