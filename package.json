@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-douyin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Douyin OpenAPI tools for DeepSeek Harness: profile, favorites, video search, transcripts, comments and history through the official douyin-open-cli.",
   "keywords": [
     "dsh-plugin",
@@ -16,6 +16,7 @@
   "files": [
     "cordis.patch.yml",
     "server.py",
+    "scripts",
     "docs",
     "locale",
     "assets",
