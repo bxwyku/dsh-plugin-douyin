@@ -70,15 +70,17 @@ install_bundle target=bxwyku/dsh-plugin-douyin
 
 ### 装不上怎么办
 
-最常见的问题是插件启动了但找不到那个 Python 程序（因为每个人的安装路径不一样）。解决办法：打开插件目录下的 `cordis.patch.yml`，把 `args` 里那个 `./server.py` 换成完整路径，比如：
+插件本身不依赖安装路径（程序源码是内嵌的，装在哪个目录都能跑），所以常见原因只剩两个：
+
+1. **找不到 `python`**。插件用 `python` 启动；如果你的 Python 不在 PATH 里，打开插件目录下的 `cordis.patch.yml`，把 `command: python` 换成完整路径，比如：
 
 ```yaml
-args:
-  - '-u'
-  - 'C:/Users/你的用户名/AppData/Local/.../dsh-plugin-douyin/server.py'
+command: 'C:/Users/你的用户名/AppData/Local/Programs/Python/Python312/python.exe'
 ```
 
-改完重启 DSH 就好。
+（Windows 上也可以试 `py`。改完重启 DSH。）
+
+2. **官方 CLI 没装好或没登录**。先在终端里跑 `douyin-open-cli auth status`，确认能返回结果；不行的话回到"第一步"重新装 / 重新扫码。
 
 ---
 
@@ -146,15 +148,17 @@ Ask the assistant to log you in; it shows a QR code. Scan it with the **Douyin a
 
 ### If it will not start
 
-The usual cause is the plugin starting but not finding its Python program, because install paths differ per machine. Open `cordis.patch.yml` in the plugin folder and replace `./server.py` in `args` with the full path:
+The plugin does not depend on its install path (the program source is embedded, so it runs from any directory). That leaves two usual causes:
+
+1. **`python` is not found.** The plugin launches `python`; if yours is not on PATH, open `cordis.patch.yml` in the plugin folder and replace `command: python` with the full path:
 
 ```yaml
-args:
-  - '-u'
-  - 'C:/Users/YOU/AppData/Local/.../dsh-plugin-douyin/server.py'
+command: 'C:/Users/YOU/AppData/Local/Programs/Python/Python312/python.exe'
 ```
 
-Restart DSH afterwards.
+(`py` also works on Windows.) Restart DSH afterwards.
+
+2. **The official CLI is missing or not logged in.** Run `douyin-open-cli auth status` in a terminal first; if that fails, redo step one of the install, or scan the QR code again.
 
 ---
 
@@ -163,6 +167,7 @@ Restart DSH afterwards.
 ```
 cordis.patch.yml   # 让 DSH 启动一个 MCP 服务（starts the MCP server）
 server.py          # 10 个工具的薄封装（the ten tools, thin wrapper over the CLI）
+scripts/embed.py   # 把 server.py 内联进 cordis.patch.yml（regenerates the patch）
 docs/DETAIL.md     # 工具清单与返回字段（tool list and response fields）
 locale/            # 市场卡片的中英文案（market card copy）
 ```
